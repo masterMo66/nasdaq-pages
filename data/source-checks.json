@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-11-29T18:43:20.836Z",
+  "checkedAt": "2026-11-30T09:53:58.999Z",
   "scope": "Availability and change detection only; not semantic review",
   "sources": [
     {
       "url": "https://www.bls.gov/schedule/2026/home.htm",
-      "checkedAt": "2026-11-29T18:43:20.836Z",
+      "checkedAt": "2026-11-30T09:53:58.999Z",
       "status": "ok",
       "hash": "eb3610c58bbc1dedd252addf99f5d218c524be6330bc46daf6de72760640d19e",
       "changed": false,
@@ -12,7 +12,7 @@
     },
     {
       "url": "https://www.bls.gov/schedule/2027/home.htm",
-      "checkedAt": "2026-11-29T18:43:20.836Z",
+      "checkedAt": "2026-11-30T09:53:58.999Z",
       "status": "ok",
       "hash": "887dadf3af775676f04f32477bf744fc9dd46059c63119c84f28ccc081e40d5b",
       "changed": false,
@@ -20,15 +20,15 @@
     },
     {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "checkedAt": "2026-11-29T18:43:20.836Z",
+      "checkedAt": "2026-11-30T09:53:58.999Z",
       "status": "ok",
-      "hash": "2e48b0bea0ebe4043fcf5cc67f05f59a2f7e607001c67fcb48ab3fe5e985fa48",
+      "hash": "428615f0b94f94d6bf650cf7c1e8c66fa0378d2800af88862f2dcaecfb321238",
       "changed": true,
       "requiresReview": true
     },
     {
       "url": "https://www.bea.gov/news/schedule/full",
-      "checkedAt": "2026-11-29T18:43:20.836Z",
+      "checkedAt": "2026-11-30T09:53:58.999Z",
       "status": "ok",
       "hash": "cadcc0e777e54ef3411b7464581cb399b58e79d0c7532be23c7ea2f14b29be59",
       "changed": false,
@@ -36,9 +36,9 @@
     },
     {
       "url": "https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/",
-      "checkedAt": "2026-11-29T18:43:20.836Z",
+      "checkedAt": "2026-11-30T09:53:58.999Z",
       "status": "ok",
-      "hash": "f0608a7adaaeb80330f6ddbff7e4eb7f0321971bf7e0fa23a3f9750d1f3792a8",
+      "hash": "f07cd2c3121377d5340c5823c5dca0db285444e8840ce8898438fafdab3211b4",
       "changed": true,
       "requiresReview": true
     }
