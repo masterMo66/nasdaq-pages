@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-04T02:00:33.420Z",
+  "checkedAt": "2026-12-04T19:08:04.415Z",
   "scope": "Availability and change detection only; not semantic review",
   "sources": [
     {
       "url": "https://www.bls.gov/schedule/2026/home.htm",
-      "checkedAt": "2026-12-04T02:00:33.420Z",
+      "checkedAt": "2026-12-04T19:08:04.415Z",
       "status": "ok",
       "hash": "eb3610c58bbc1dedd252addf99f5d218c524be6330bc46daf6de72760640d19e",
       "changed": false,
@@ -12,7 +12,7 @@
     },
     {
       "url": "https://www.bls.gov/schedule/2027/home.htm",
-      "checkedAt": "2026-12-04T02:00:33.420Z",
+      "checkedAt": "2026-12-04T19:08:04.415Z",
       "status": "ok",
       "hash": "887dadf3af775676f04f32477bf744fc9dd46059c63119c84f28ccc081e40d5b",
       "changed": false,
@@ -20,25 +20,25 @@
     },
     {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "checkedAt": "2026-12-04T02:00:33.420Z",
+      "checkedAt": "2026-12-04T19:08:04.415Z",
       "status": "ok",
-      "hash": "becdbe91a78db3ef8698219c870da62828092e531cf7cc096e319a3962696c24",
+      "hash": "2186950c0aa3565e457926cbb2e0bb309003c25132f404b47bebdd7e1efaae63",
       "changed": true,
       "requiresReview": true
     },
     {
       "url": "https://www.bea.gov/news/schedule/full",
-      "checkedAt": "2026-12-04T02:00:33.420Z",
+      "checkedAt": "2026-12-04T19:08:04.415Z",
       "status": "ok",
-      "hash": "3c828fbc6c07849ff8be59faf5814b07ece631832d58e5e42abe4405250238c9",
+      "hash": "ca9aaae957429d5499ae8fb19629b2f5a63ade787887af11af9ca9ebb5502f54",
       "changed": true,
       "requiresReview": true
     },
     {
       "url": "https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/",
-      "checkedAt": "2026-12-04T02:00:33.420Z",
+      "checkedAt": "2026-12-04T19:08:04.415Z",
       "status": "ok",
-      "hash": "7ed21a5dd3cbe72e5e696ee612ba60ecb963ecb72aa50a06201c886ed4d11786",
+      "hash": "b21015cf024ca61f08b892301b4f34ab6d357a8904bb5fa8a0b1a67301941ff4",
       "changed": true,
       "requiresReview": true
     }
