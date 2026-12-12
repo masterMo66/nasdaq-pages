@@ -18,18 +18,18 @@ assert.ok(CALENDAR.events.some(e=>e.id==='NFP-2026-02-11'));
 assert.equal(new Set(CALENDAR.events.map(e=>e.id)).size,CALENDAR.events.length);
 for(const event of CALENDAR.events){assert.ok(event.source.startsWith('https://'));if(!event.allDay){assert.equal(calendarDate(event.instant,'America/New_York'),event.date);assert.equal(calendarClock(event.instant,'America/New_York'),event.time)}}
 for(const event of CALENDAR.events){
- assert.ok(event.summary?.length>20);assert.equal(event.verifiedAt,event.type==='EARNINGS'?(EARNINGS.companies.find(c=>c.ticker===event.ticker).verifiedAt||EARNINGS.verifiedAt):(CALENDAR_REVIEW.events[event.id]?.verifiedAt||CALENDAR.verifiedAt));
+ assert.ok(event.summary?.length>20);assert.equal(event.verifiedAt,event.type==='EARNINGS'?([...EARNINGS.companies,...EARNINGS.historicalCompanies].flatMap(c=>[c,...(c.additionalEvents||[]).map(e=>({...e,ticker:c.ticker}))]).find(c=>c.ticker===event.ticker&&c.date===event.date).verifiedAt||EARNINGS.verifiedAt):(CALENDAR_REVIEW.events[event.id]?.verifiedAt||CALENDAR.verifiedAt));
  for(const link of [event.source,event.overviewSource,event.resultSource].filter(Boolean)){
-  const url=new URL(link);assert.equal(url.protocol,'https:');if(event.type==='EARNINGS'){const company=EARNINGS.companies.find(c=>c.ticker===event.ticker);assert.ok([company.source,company.ir,company.resultSource].includes(link))}else assert.ok(['www.bls.gov','www.bea.gov','www.federalreserve.gov','www.fec.gov'].includes(url.hostname));
+  const url=new URL(link);assert.equal(url.protocol,'https:');if(event.type==='EARNINGS'){const company=[...EARNINGS.companies,...EARNINGS.historicalCompanies].find(c=>c.ticker===event.ticker);assert.ok([company.source,company.ir,company.resultSource].includes(link))}else assert.ok(['www.bls.gov','www.bea.gov','www.federalreserve.gov','www.fec.gov'].includes(url.hostname));
  }
  if(event.resultSummary){assert.ok(event.resultSource);assert.ok(event.resultVerifiedAt>=event.date)}
 }
 const election=CALENDAR.events.find(e=>e.type==='MIDTERMS');assert.equal(election.date,'2026-11-03');assert.equal(election.instant,null);assert.ok(election.allDay);
 assert.equal(EARNINGS.companies.length,20);assert.deepEqual(EARNINGS.companies.map(c=>c.rank),Array.from({length:20},(_,i)=>i+1));
 assert.equal(new Set(EARNINGS.companies.map(c=>c.ticker)).size,20);assert.ok(EARNINGS.companies.find(c=>c.ticker==='GOOGL').aliases.includes('GOOG'));
-assert.equal(CALENDAR.events.filter(e=>e.type==='EARNINGS').length,21);
+assert.equal(CALENDAR.events.filter(e=>e.type==='EARNINGS').length,22);
 for(const c of EARNINGS.companies){assert.ok(c.note);assert.ok(c.source.startsWith('https://'));assert.equal(CALENDAR.events.some(e=>e.ticker===c.ticker),!!c.date)}
-assert.deepEqual(EARNINGS.companies.filter(c=>!c.date).map(c=>c.ticker),[]);
+assert.deepEqual(EARNINGS.companies.filter(c=>!c.date).map(c=>c.ticker),['ANT']);
 const berkshire=CALENDAR.events.find(e=>e.ticker==='BRK-B');assert.equal(berkshire.instant,'2026-11-07T13:00:00.000Z');assert.ok(berkshire.approximate);assert.ok(berkshire.resultSource.endsWith('/nov0726.pdf'));
 const nvidia=CALENDAR.events.find(e=>e.ticker==='NVDA');assert.equal(nvidia.kind,'release');assert.equal(nvidia.instant,'2026-11-17T21:20:00.000Z');assert.equal(calendarClock(nvidia.callInstant),'06:00');assert.ok(!nvidia.resultSummary);
 const nextJpm=CALENDAR.events.find(e=>e.id==='EARNINGS-JPM-2027-01-14');assert.equal(nextJpm.instant,'2027-01-14T11:45:00.000Z');assert.ok(CALENDAR.events.some(e=>e.id==='EARNINGS-JPM-2026-10-13'));assert.ok(!nextJpm.resultSummary);
@@ -48,8 +48,10 @@ const published=JSON.parse(await readFile('dist/calendar.json','utf8'));
 assert.deepEqual(published,CALENDAR);
 console.log(`${CALENDAR.events.length} events, 20-company roster, confirmed earnings, DST, date-only markers, ICS and published calendar passed.`);
 
-const broadcom=CALENDAR.events.find(e=>e.ticker==='AVGO');assert.equal(broadcom.date,'2026-12-09');assert.equal(broadcom.instant,null);assert.equal(broadcom.timeLabel,'美东盘后');assert.equal(calendarDate(broadcom.callInstant),'2026-12-10');assert.equal(calendarClock(broadcom.callInstant),'06:00');assert.ok(!broadcom.resultSummary);
+const broadcom=CALENDAR.events.find(e=>e.ticker==='AVGO');assert.equal(broadcom.date,'2026-12-09');assert.equal(broadcom.instant,null);assert.equal(broadcom.timeLabel,'美东盘后');assert.equal(calendarDate(broadcom.callInstant),'2026-12-10');assert.equal(calendarClock(broadcom.callInstant),'06:00');assert.ok(broadcom.resultSource.includes("/000173016826000089/"));assert.equal(broadcom.resultVerifiedAt,"2026-12-12");
 
 const micron=CALENDAR.events.find(e=>e.ticker==='MU');assert.equal(micron.kind,'call');assert.equal(micron.instant,'2026-12-17T21:30:00.000Z');assert.equal(calendarDate(micron.instant),'2026-12-18');assert.ok(!micron.resultSummary);
 
 assert.equal(CALENDAR.events.filter(e=>['PCE','GDP'].includes(e.type)&&e.date.startsWith('2027')).length,24);assert.equal(calendarClock(CALENDAR.events.find(e=>e.id==='PCE-2027-01-28').instant),'21:30');assert.ok(CALENDAR.events.find(e=>e.id==='GDP-2027-01-28').details.includes('2026年第四季度'));
+
+const nextJnj=CALENDAR.events.find(e=>e.id==='EARNINGS-JNJ-2027-01-26');assert.ok(nextJnj.dateOnly);assert.ok(!nextJnj.resultSummary);assert.ok(CALENDAR.events.some(e=>e.ticker==='ABBV'));assert.ok(!CALENDAR.events.some(e=>e.ticker==='ANT'));

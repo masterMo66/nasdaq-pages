@@ -13,3 +13,5 @@
 只有成功核实的事件才能更新其 verifiedAt，结果核对日期单独保存在 resultVerifiedAt。当前统一 verifiedAt 表示本次全量日程与概述复核；以后如仅核对部分条目，应在数据中保留未核对条目的原日期。源站失败时保留数据和核对日期并报告。
 
 修改后运行 node scripts/build-pages.mjs、node scripts/check-pages.mjs、node scripts/check-calendar.mjs。提交到 GitHub masterMo66/nasdaq-pages 的 main 分支，由 Pages Actions 发布。验证 nasdaq.moqi.chat 的 calendar.json 和事件内容。保留公开访问及基金数据。GitHub 凭据不可写入文件；如缺少可用授权，保留本地变更并报告，不得宣称已发布。
+
+2026-12-12：核实并补入 12月9日 FOMC、12月10日发布的11月 CPI、博通 FY2026 Q4 结果，均引用当次永久原文；美光12月17日仍为未来电话会，不填实际值。按当日市值来源更新前20名单，纳入 Anthropic（日期待确认），艾伯维过去事件保存在 `historicalCompanies`，不能随名单更换删除。强生官方8月31日公告已明确下季为2027年1月26日，仅补日期，不沿用上季时刻。部分公司 IR 首页仅返回动态加载框架，未核实的下季日期与原核对时间保持不变，不能据此声称财报全量核对完成。
