@@ -50,7 +50,7 @@ console.log(`${CALENDAR.events.length} events, 20-company roster, confirmed earn
 
 const broadcom=CALENDAR.events.find(e=>e.ticker==='AVGO');assert.equal(broadcom.date,'2026-12-09');assert.equal(broadcom.instant,null);assert.equal(broadcom.timeLabel,'美东盘后');assert.equal(calendarDate(broadcom.callInstant),'2026-12-10');assert.equal(calendarClock(broadcom.callInstant),'06:00');assert.ok(broadcom.resultSource.includes("/000173016826000089/"));assert.equal(broadcom.resultVerifiedAt,"2026-12-12");
 
-const micron=CALENDAR.events.find(e=>e.ticker==='MU');assert.equal(micron.kind,'call');assert.equal(micron.instant,'2026-12-17T21:30:00.000Z');assert.equal(calendarDate(micron.instant),'2026-12-18');assert.ok(!micron.resultSummary);
+const micron=CALENDAR.events.find(e=>e.ticker==='MU');assert.equal(micron.kind,'call');assert.equal(micron.instant,'2026-12-17T21:30:00.000Z');assert.equal(calendarDate(micron.instant),'2026-12-18');assert.equal(micron.resultVerifiedAt,'2026-12-20');assert.ok(micron.resultSource.includes('Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027'));
 
 assert.equal(CALENDAR.events.filter(e=>['PCE','GDP'].includes(e.type)&&e.date.startsWith('2027')).length,24);assert.equal(calendarClock(CALENDAR.events.find(e=>e.id==='PCE-2027-01-28').instant),'21:30');assert.ok(CALENDAR.events.find(e=>e.id==='GDP-2027-01-28').details.includes('2026年第四季度'));
 
