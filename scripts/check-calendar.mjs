@@ -55,3 +55,5 @@ const micron=CALENDAR.events.find(e=>e.ticker==='MU');assert.equal(micron.kind,'
 assert.equal(CALENDAR.events.filter(e=>['PCE','GDP'].includes(e.type)&&e.date.startsWith('2027')).length,24);assert.equal(calendarClock(CALENDAR.events.find(e=>e.id==='PCE-2027-01-28').instant),'21:30');assert.ok(CALENDAR.events.find(e=>e.id==='GDP-2027-01-28').details.includes('2026年第四季度'));
 
 const nextJnj=CALENDAR.events.find(e=>e.id==='EARNINGS-JNJ-2027-01-26');assert.ok(nextJnj.dateOnly);assert.ok(!nextJnj.resultSummary);assert.ok(CALENDAR.events.some(e=>e.ticker==='ABBV'));assert.ok(!CALENDAR.events.some(e=>e.ticker==='ANT'));
+
+assert.ok(!CALENDAR.events.some(e=>['FOMC-2027-12-08','PRESS-2027-12-08','FOMC-2027-10-27','PRESS-2027-10-27'].includes(e.id)));assert.ok(CALENDAR.events.find(e=>e.id==='FOMC-2027-11-17').details.includes('点阵图'));for(const date of ['2027-10-26','2027-10-27']){const e=CALENDAR.events.find(e=>e.id==='STRATEGY-'+date);assert.ok(e.allDay);assert.equal(e.instant,null);}

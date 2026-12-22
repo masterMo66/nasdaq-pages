@@ -1,5 +1,6 @@
 // Daily maintenance edits this file only after reading the cited official pages.
 export const CALENDAR_REVIEW={verifiedAt:'2026-10-15',cadence:'每天北京时间 09:00 核对；不是实时推送。',types:{
+ STRATEGY:{summary:'美联储官方日历列示的货币政策策略会议，按美东日期标记；未核实具体时刻或利率决议安排。',overviewSource:'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'},
  CPI:{summary:'衡量美国城市消费者购买商品和服务的价格变化。报告同时公布总体 CPI 与剔除食品、能源后的核心 CPI，需区分环比、同比与季调口径。',overviewSource:'https://www.bls.gov/news.release/cpi.nr0.htm'},
  NFP:{summary:'就业报告结合企业调查和家庭调查，公布非农就业变动、失业率、工时与工资。不同指标来自不同调查，前两个月的就业人数可能修订。',overviewSource:'https://www.bls.gov/news.release/empsit.nr0.htm'},
  PPI:{summary:'衡量美国国内生产者销售商品和服务所得价格的变化。重点区分最终需求、商品和服务分项，不把 PPI 与消费者物价指数等同。',overviewSource:'https://www.bls.gov/ppi/'},
@@ -10,6 +11,7 @@ export const CALENDAR_REVIEW={verifiedAt:'2026-10-15',cadence:'每天北京时�
  PRESS:{summary:'政策决定后的记者会用于说明委员会判断并回答记者提问。通常在美东 14:30 左右开始，实际开始时间以该次官方直播安排为准。',overviewSource:'https://www.federalreserve.gov/newsevents/pressreleases/monetary20130313a.htm'},
  MIDTERMS:{summary:'2026 年美国联邦普选投票日，涉及国会席位等选举。各州投票截止、计票和认证进度不同，不能将投票日理解为全国统一公布结果的时间。',overviewSource:'https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/'}
 },events:{
+ ...Object.fromEntries(['FOMC-2027-11-17','PRESS-2027-11-17','STRATEGY-2027-10-26','STRATEGY-2027-10-27'].map(id=>[id,{verifiedAt:'2026-12-22'}])),
  'PPI-2026-12-15':{verifiedAt:'2026-12-20',resultSummary:'2026 年 11 月最终需求 PPI 季调环比下降 0.1%，未季调同比上涨 5.7%。剔除食品、能源与贸易服务的最终需求指数环比上涨 0.4%，同比上涨 4.9%；该口径不等同于仅剔除食品和能源。本条为 12 月 15 日发布版本，后续可能修订。',resultSource:'https://www.bls.gov/news.release/archives/ppi_12152026.htm',resultVerifiedAt:'2026-12-20'},
  'FOMC-2026-12-09':{verifiedAt:'2026-12-12',resultSummary:'12 月 9 日 FOMC 决定将联邦基金利率目标区间上调 25 个基点至 4.00%–4.25%，表决为 12 票赞成、0 票反对。声明表示通胀仍然偏高，并继续维持银行体系充裕准备金。本条为该次政策决定，不是未来利率预测。',resultSource:'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm',resultVerifiedAt:'2026-12-12'},
  'CPI-2026-12-10':{verifiedAt:'2026-12-12',resultSummary:'2026 年 11 月总体 CPI 季调环比下降 0.1%，未季调同比上涨 3.7%；剔除食品和能源的核心 CPI 季调环比上涨 0.2%，未季调同比上涨 2.9%。本条记录 12 月 10 日官方发布口径，统计期为 11 月，不含市场预期。',resultSource:'https://www.bls.gov/news.release/archives/cpi_12102026.htm',resultVerifiedAt:'2026-12-12'},
