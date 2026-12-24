@@ -1,0 +1,9 @@
+{
+  "install": "set -eo pipefail; touch ~/.bashrc; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; NVM_SCRIPT=\"${NVM_DIR:-/opt/nvm}/nvm.sh\"; [ -s \"$NVM_SCRIPT\" ] || NVM_SCRIPT=\"$HOME/.nvm/nvm.sh\"; if [ -s \"$NVM_SCRIPT\" ]; then . \"$NVM_SCRIPT\"; if ! nvm which 24 >/dev/null 2>&1; then nvm install 24; fi; nvm use 24 >/dev/null; nvm alias default 24 >/dev/null; NODE_BIN=\"$(dirname \"$(nvm which 24)\")\"; NVM_ROOT=\"$(dirname \"$NVM_SCRIPT\")\"; if [ -L \"$NVM_ROOT/current\" ] && [ -w \"$NVM_ROOT\" ]; then ln -sfn \"$(dirname \"$NODE_BIN\")\" \"$NVM_ROOT/current\"; fi; grep -qxF \"export PATH=\\\"$NODE_BIN:\\$PATH\\\"\" ~/.bashrc || echo \"export PATH=\\\"$NODE_BIN:\\$PATH\\\"\" >> ~/.bashrc; export PATH=\"$NODE_BIN:$PATH\"; fi; if [ \"$(pnpm -v 2>/dev/null || true)\" != \"11.25.0\" ]; then npm install -g pnpm@11.25.0; fi; pnpm install --frozen-lockfile; pnpm exec playwright install chromium",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "pnpm dev"
+    }
+  ]
+}
