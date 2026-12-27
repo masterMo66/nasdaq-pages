@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-27T07:20:47.219Z",
+  "checkedAt": "2026-12-27T16:58:48.994Z",
   "scope": "Availability and change detection only; not semantic review",
   "sources": [
     {
       "url": "https://www.bls.gov/schedule/2026/home.htm",
-      "checkedAt": "2026-12-27T07:20:47.219Z",
+      "checkedAt": "2026-12-27T16:58:48.994Z",
       "status": "ok",
       "hash": "1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c",
       "changed": false,
@@ -12,7 +12,7 @@
     },
     {
       "url": "https://www.bls.gov/schedule/2027/home.htm",
-      "checkedAt": "2026-12-27T07:20:47.219Z",
+      "checkedAt": "2026-12-27T16:58:48.994Z",
       "status": "ok",
       "hash": "887dadf3af775676f04f32477bf744fc9dd46059c63119c84f28ccc081e40d5b",
       "changed": false,
@@ -20,25 +20,25 @@
     },
     {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "checkedAt": "2026-12-27T07:20:47.219Z",
+      "checkedAt": "2026-12-27T16:58:48.994Z",
       "status": "ok",
-      "hash": "7e8a1c0d3d5895090ca47582fb3b451f4d0e83afdfe4dc16d7f03aed69b31cf1",
+      "hash": "d54fae0ec8d75cfc51bc5975194d552ab6dc7b4abd41ce6d94ed73c159c687d0",
       "changed": true,
       "requiresReview": true
     },
     {
       "url": "https://www.bea.gov/news/schedule/full",
-      "checkedAt": "2026-12-27T07:20:47.219Z",
+      "checkedAt": "2026-12-27T16:58:48.994Z",
       "status": "ok",
       "hash": "2085ebebb0e151c8f8f0e2399076b59a61d1a102664048d80f4cf5df3224a758",
-      "changed": true,
+      "changed": false,
       "requiresReview": true
     },
     {
       "url": "https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/",
-      "checkedAt": "2026-12-27T07:20:47.219Z",
+      "checkedAt": "2026-12-27T16:58:48.994Z",
       "status": "ok",
-      "hash": "c500d91192cec2708bbfe444fffe7f8df7514f5527391c54b942f260ba5ddcc8",
+      "hash": "ee68954456af41b1cbc0f2686e3b53997b89c5976329ab95fd6b85b543a679d9",
       "changed": true,
       "requiresReview": true
     }
