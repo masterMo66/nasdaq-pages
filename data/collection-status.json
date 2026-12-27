@@ -1,6 +1,23 @@
 {
-  "attemptedAt": "2026-12-26T16:27:42.923Z",
-  "updated": 16,
+  "attemptedAt": "2026-12-27T07:20:46.984Z",
+  "updated": 0,
   "total": 16,
-  "errors": []
+  "errors": [
+    "513100: 净值获取失败（fetch failed）",
+    "159941: 净值获取失败（fetch failed）",
+    "513300: 净值获取失败（fetch failed）",
+    "159632: 净值获取失败（fetch failed）",
+    "159501: 净值获取失败（fetch failed）",
+    "159513: 净值获取失败（fetch failed）",
+    "159659: 净值获取失败（fetch failed）",
+    "159660: 净值获取失败（fetch failed）",
+    "159696: 净值获取失败（fetch failed）",
+    "513110: 净值获取失败（fetch failed）",
+    "513390: 净值获取失败（fetch failed）",
+    "513870: 净值获取失败（fetch failed）",
+    "513500: 净值获取失败（fetch failed）",
+    "513650: 净值获取失败（fetch failed）",
+    "159655: 净值获取失败（fetch failed）",
+    "159612: 净值获取失败（fetch failed）"
+  ]
 }
