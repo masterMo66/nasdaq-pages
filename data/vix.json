@@ -3,7 +3,7 @@
   "name": "Cboe Volatility Index",
   "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
   "sourcePage": "https://www.cboe.com/tradable-products/vix/vix-historical-data/",
-  "fetchedAt": "2026-12-28T08:12:38.065Z",
+  "fetchedAt": "2026-12-28T20:50:34.804Z",
   "history": [
     {
       "date": "2026-10-02",
