@@ -3,12 +3,8 @@
   "name": "Cboe Volatility Index",
   "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
   "sourcePage": "https://www.cboe.com/tradable-products/vix/vix-historical-data/",
-  "fetchedAt": "2026-12-31T17:55:48.805Z",
+  "fetchedAt": "2027-01-01T08:25:46.574Z",
   "history": [
-    {
-      "date": "2026-10-07",
-      "close": 15.08
-    },
     {
       "date": "2026-10-08",
       "close": 15.41
@@ -244,12 +240,16 @@
     {
       "date": "2026-12-30",
       "close": 16.82
+    },
+    {
+      "date": "2026-12-31",
+      "close": 17.69
     }
   ],
   "latest": {
-    "date": "2026-12-30",
-    "close": 16.82,
-    "change": 1.2699999999999996,
-    "changePercent": 8.167202572347264
+    "date": "2026-12-31",
+    "close": 17.69,
+    "change": 0.870000000000001,
+    "changePercent": 5.1724137931034475
   }
 }
